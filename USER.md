@@ -18,3 +18,4 @@ exp                | AH00526: Syntax error on line 17 of /tmp/mod_wsgi-localhost
 exp                | Error:\tApache has not been designed to serve pages while\n\trunning as root.  There are known race conditions that\n\twill allow any local user to read any file on the system.\n\tIf you still desire to serve pages as root then\n\tadd -DBIG_SECURITY_HOLE to the CFLAGS env variable\n\tand then rebuild the server.\n\tIt is strongly suggested that you instead modify the User\n\tdirective in your httpd.conf file to list a non-root\n\tuser.\n
 ```
 - Since the first one was an _error_ and the second one was a _warning_, I ended up not using the `USER $MOD_WSGI_USER` instruction and instead added `--user` and `--group` flags to `mod_wsgi-express` command.
+- Reference: https://pypi.org/project/mod-wsgi/#running-mod-wsgi-express-as-root
